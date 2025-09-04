@@ -9,6 +9,7 @@ use Illuminate\Http\Middleware\{FrameGuard, HandleCors, TrustHosts, TrustProxies
 use Lightit\Security\App\Middlewares\SecurityHeaders;
 use Lightit\Shared\App\Exceptions\ExceptionHandler;
 use Lightit\Shared\App\Http\Middleware\ForceJsonResponse;
+use Lightit\Shared\App\Http\Middleware\PostHogCapture;
 
 $exceptionManager = new ExceptionHandler();
 
@@ -39,6 +40,10 @@ return Application::configure(basePath: dirname(__DIR__))
             // SecurityHeaders::class,
         ]);
 
+
+            $middleware->alias([
+                'postHog' => PostHogCapture::class
+            ]);
         // Use the following to modify web and api middlewares
         // https://laravel.com/docs/12.x/middleware#laravels-default-middleware-groups
 

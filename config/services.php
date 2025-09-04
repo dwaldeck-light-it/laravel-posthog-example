@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'posthog' => [
+        'api_key' => env('POSTHOG'),
+        'host' => 'https://us.i.posthog.com'
+    ]
+
 ];

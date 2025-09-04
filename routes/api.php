@@ -4,7 +4,12 @@ declare(strict_types=1);
 
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Support\Facades\Route;
+use Lightit\Authentication\App\Controllers\LoginController;
+use Lightit\Authentication\App\Controllers\LogoutController;
+use Lightit\Authentication\App\Controllers\RefreshController;
 use Lightit\Users\App\Controllers\{GetUserController, DeleteUserController, ListUserController, StoreUserController, UpdateUserController};
+use Lightit\Users\Domain\Models\User;
+use PostHog\PostHog;
 
 /*
 |--------------------------------------------------------------------------
@@ -42,3 +47,17 @@ Route::prefix('users')
         Route::delete('/{user}', DeleteUserController::class)
             ->whereNumber('user');
     });
+
+Route::prefix('auth')->group(static function () {
+    Route::post('login', LoginController::class);
+    Route::middleware(['auth:api', 'postHog'])->group(static function () {
+        Route::get('beta', function (#[CurrentUser] User $user) {
+            $isFlagEnabled = PostHog::isFeatureEnabled('new-logo', $user->email);
+            return response()->json([
+                'data' => $isFlagEnabled ? 'The feature new-logo is enabled for beta testers' : 'The feature new-logo is disabled',
+            ]);
+        });
+        Route::post('logout', LogoutController::class);
+        Route::post('refresh', RefreshController::class);
+    });
+});

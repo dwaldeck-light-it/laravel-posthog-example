@@ -10,6 +10,7 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Route;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\RateLimiter;
@@ -17,6 +18,7 @@ use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Lightit\Security\Domain\Actions\PreventDebugInProductionAction;
+use PostHog\PostHog;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -63,5 +65,12 @@ class AppServiceProvider extends ServiceProvider
             $this->app->register(\Laravel\Telescope\TelescopeServiceProvider::class);
             $this->app->register(TelescopeServiceProvider::class);
         }
+
+        PostHog::init(
+            Config::string('services.posthog.api_key'),
+            [
+                'host' => Config::string('services.posthog.host')
+            ]
+        );
     }
 }
