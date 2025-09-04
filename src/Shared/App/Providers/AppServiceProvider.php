@@ -69,7 +69,7 @@ class AppServiceProvider extends ServiceProvider
         PostHog::init(
             Config::string('services.posthog.api_key'),
             [
-                'host' => Config::string('services.posthog.host')
+                'host' => Config::string('services.posthog.host'),
             ]
         );
     }

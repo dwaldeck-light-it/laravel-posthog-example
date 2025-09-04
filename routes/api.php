@@ -48,9 +48,9 @@ Route::prefix('users')
             ->whereNumber('user');
     });
 
-Route::prefix('auth')->group(static function () {
+Route::prefix('auth')->group(static function (): void {
     Route::post('login', LoginController::class);
-    Route::middleware(['auth:api', 'postHog'])->group(static function () {
+    Route::middleware(['auth:api', 'postHog'])->group(static function (): void {
         Route::get('beta', function (#[CurrentUser] User $user) {
             $isFlagEnabled = PostHog::isFeatureEnabled('new-logo', $user->email);
             return response()->json([

@@ -12,22 +12,23 @@ use Symfony\Component\HttpFoundation\Response;
 class PostHogCapture
 {
     /**
-     * @param  Closure(Request): Response  $next
+     * @param Closure(Request): Response $next
      */
     public function handle(Request $request, Closure $next): Response
     {
         $user = $request->user();
-        if($user) {
+        if ($user) {
             PostHog::capture([
                 'distinctId' => $user->email,
                 'event' => '$set',
                 'properties' => [
                     '$set' => [
-                        'is_beta_tester' => $user->is_beta_tester
-                    ]
-                ]
+                        'is_beta_tester' => $user->is_beta_tester,
+                    ],
+                ],
             ]);
         }
+
         return $next($request);
     }
 }
