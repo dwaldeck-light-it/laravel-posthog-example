@@ -3363,16 +3363,16 @@
         },
         {
             "name": "posthog/posthog-php",
-            "version": "3.7.0",
+            "version": "3.7.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PostHog/posthog-php.git",
-                "reference": "42f90ea4a608c7e27b0a80737082cb7401acfbfc"
+                "reference": "0578d7f9752839f80a54deb6cc31aaf904ecfbdd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PostHog/posthog-php/zipball/42f90ea4a608c7e27b0a80737082cb7401acfbfc",
-                "reference": "42f90ea4a608c7e27b0a80737082cb7401acfbfc",
+                "url": "https://api.github.com/repos/PostHog/posthog-php/zipball/0578d7f9752839f80a54deb6cc31aaf904ecfbdd",
+                "reference": "0578d7f9752839f80a54deb6cc31aaf904ecfbdd",
                 "shasum": ""
             },
             "require": {
@@ -3411,9 +3411,9 @@
             ],
             "support": {
                 "issues": "https://github.com/PostHog/posthog-php/issues",
-                "source": "https://github.com/PostHog/posthog-php/tree/3.7.0"
+                "source": "https://github.com/PostHog/posthog-php/tree/v3.7.1"
             },
-            "time": "2025-08-26T22:43:54+00:00"
+            "time": "2025-09-26T19:11:15+00:00"
         },
         {
             "name": "psr/clock",
